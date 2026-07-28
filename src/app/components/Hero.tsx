@@ -1,11 +1,21 @@
 import { motion } from "motion/react";
 import { ArrowRight, Play } from "lucide-react";
 import { useEffect, useState } from "react";
-import showroom1 from "../../assets/images/image_1.jpg";
-import showroom2 from "../../assets/images/image_2.jpg";
-import showroom3 from "../../assets/images/image_3.jpg";
-import showroom4 from "../../assets/images/image_4.jpg";
-import showroom5 from "../../assets/images/image_5.jpg";
+import showroom1 from "../../assets/images/projects/image_1.JPG";
+import showroom2 from "../../assets/images/projects/image_2.JPG";
+import showroom3 from "../../assets/images/projects/image_3.JPG";
+import showroom4 from "../../assets/images/projects/image_4.JPG";
+import showroom5 from "../../assets/images/projects/image_5.JPG";
+import showroom6 from "../../assets/images/projects/image_6.JPG";
+import showroom7 from "../../assets/images/projects/image_7.JPG";
+import showroom8 from "../../assets/images/projects/image_8.JPG";
+import showroom9 from "../../assets/images/projects/image_9.JPG";
+import showroom10 from "../../assets/images/projects/image_10.JPG";
+import showroom11 from "../../assets/images/projects/image_11.JPG";
+import showroom12 from "../../assets/images/projects/image_12.JPG";
+import showroom13 from "../../assets/images/projects/image_13.JPG";
+import showroom14 from "../../assets/images/projects/image_14.JPG";
+import showroom15 from "../../assets/images/projects/image_15.JPG";
 import { useHeroCarousel } from "../hooks/useHeroCarousel";
 import { toMediaUrl, type HeroSlide } from "../lib/api";
 
@@ -23,6 +33,16 @@ export function Hero() {
     { imageUrl: showroom3, title: "Physical Branding", description: "Retail visibility that stands out" },
     { imageUrl: showroom4, title: "Manufacturing Quality", description: "End-to-end execution under one roof" },
     { imageUrl: showroom5, title: "Installed Results", description: "From concept to completed site" },
+    { imageUrl: showroom6, title: " ", description: "" },
+    { imageUrl: showroom7, title: " ", description: "" },
+    { imageUrl: showroom8, title: " ", description: "" },
+    { imageUrl: showroom9, title: " ", description: "" },
+    { imageUrl: showroom10, title: " ", description: "" },
+    { imageUrl: showroom11, title: " ", description: "" },
+    { imageUrl: showroom12, title: " ", description: "" },
+    { imageUrl: showroom13, title: " ", description: "" },
+    { imageUrl: showroom14, title: " ", description: "" },
+    { imageUrl: showroom15, title: " ", description: "" },
   ];
 
   const { slides } = useHeroCarousel(fallbackSlides);
@@ -36,7 +56,7 @@ export function Hero() {
       setCurrentSlide((prevState: number) =>
         prevState === slides.length - 1 ? 0 : prevState + 1,
       );
-    }, 3500);
+    }, 2000);
 
     return () => clearInterval(interval);
   }, [slides.length]);
@@ -220,17 +240,17 @@ export function Hero() {
                         {activeSlide.eyebrow}
                       </p>
                     )}
-                    {activeSlide.title && (
+                    {/* {activeSlide.title && (
                       <h3 className="text-white text-2xl font-bold">
                         {activeSlide.title}
                       </h3>
-                    )}
+                    )} */}
 
-                    {activeSlide.description && (
+                    {/* {activeSlide.description && (
                       <p className="text-white/80 mt-1">
                         {activeSlide.description}
                       </p>
-                    )}
+                    )} */}
                     {activeSlide.ctaLabel && activeSlide.ctaUrl && (
                       <button
                         onClick={() => scrollToSection(activeSlide.ctaUrl || "#contact")}
