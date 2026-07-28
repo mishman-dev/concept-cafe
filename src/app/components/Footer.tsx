@@ -17,8 +17,8 @@ const company = ["About Us", "Our Team", "Careers", "News & Insights", "Contact"
 const legal = ["Privacy Policy", "Terms of Service"];
 
 const socials = [
-  { icon: Facebook, href: "#" },
-  { icon: Instagram, href: "#" },
+  { icon: Facebook, href: "https://www.facebook.com/conceptcafe.lk/" },
+  { icon: Instagram, href: "https://www.instagram.com/conceptcafe.official/" },
   { icon: Linkedin, href: "https://www.linkedin.com/company/concept-cafe/ " },
   // { icon: Youtube, href: "#" },
 ];

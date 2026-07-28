@@ -3,11 +3,13 @@ import { ArrowRight, Clock, Ruler, CheckCircle, Download, LucideIcon } from "luc
 import { useNavigate } from "react-router";
 import { useProjects } from "../hooks/useProjects";
 import { toMediaUrl } from "../lib/api";
-import showroom1 from "../../assets/images/image_1.jpg";
-import showroom2 from "../../assets/images/image_2.jpg";
-import showroom3 from "../../assets/images/image_3.jpg";
-import showroom4 from "../../assets/images/image_4.jpg";
+import showroom1 from "../../assets/images/projects/image_19.JPG";
+import showroom2 from "../../assets/images/image_5.jpg";
+import showroom3 from "../../assets/images/projects/image_20.jpg";
+import showroom4 from "../../assets/images/projects/image_21.jpg";
 import showroom5 from "../../assets/images/image_5.jpg";
+
+
 
 
 const statIcons: Record<string, LucideIcon> = { Clock, Ruler, CheckCircle };
@@ -83,7 +85,7 @@ export function Projects() {
             >
               <motion.div
                 whileHover={{ scale: 1.01 }}
-                onClick={() => navigate(`/projects/${project.id}`)}
+                // onClick={() => navigate(`/projects/${project.id}`)}
                 className="group bg-gradient-to-br from-slate-50 to-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border border-slate-100 cursor-pointer"
               >
                 <div className="grid lg:grid-cols-2 gap-0">
@@ -203,7 +205,7 @@ export function Projects() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/projects")}
+            // onClick={() => navigate("/projects")}
             className="px-8 py-4 bg-gradient-to-r from-blue-600 to-red-500 text-white rounded-full font-medium shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-shadow"
           >
             View All Projects

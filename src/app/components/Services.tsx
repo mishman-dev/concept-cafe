@@ -111,7 +111,7 @@ export function Services() {
               <motion.div
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ duration: 0.3 }}
-                onClick={() => handleServiceClick(service.title)}
+                // onClick={() => handleServiceClick(service.title)}
                 className="group h-full bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-shadow border border-slate-100 cursor-pointer"
               >
                 {/* Icon */}
