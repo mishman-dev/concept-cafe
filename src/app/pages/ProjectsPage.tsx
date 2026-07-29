@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { useNavigate } from "react-router";
 import { useProjects } from "../hooks/useProjects";
 import { toMediaUrl } from "../lib/api";
+import { ImageWithFallback } from "../components/common/ImageWithFallback";
 import { ArrowRight, Calendar, MapPin, Clock, Users } from "lucide-react";
 
 export function ProjectsPage() {
@@ -54,7 +55,7 @@ export function ProjectsPage() {
                     className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-80`}
                   />
                   {project.images?.thumbnail ? (
-                    <img
+                    <ImageWithFallback
                       src={toMediaUrl(project.images.thumbnail)}
                       alt={project.title}
                       className="absolute inset-0 h-full w-full object-cover"

@@ -212,7 +212,7 @@ export function Contact() {
 
                 {status === "error" && (
                   <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                    Could not send the message. Please check that the backend is running.
+                    Something went wrong and we couldn't send your message. Please try again, or call us directly at +94 (77) 006-4141.
                   </div>
                 )}
 

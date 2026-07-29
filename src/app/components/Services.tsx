@@ -10,45 +10,46 @@ import {
   LucideIcon,
 } from "lucide-react";
 import { useServices } from "../hooks/useServices";
+import type { Service } from "../lib/api";
 
-const fallbackServices = [
+const fallbackServices: Service[] = [
   {
-    icon: Store,
+    icon: "Store",
     title: "Showroom Design & Build",
     description: "Complete showroom solutions from concept to construction, creating immersive brand experiences.",
     features: ["Space Planning", "Construction", "Brand Integration"],
     color: "from-blue-500 to-cyan-500",
   },
   {
-    icon: Lightbulb,
+    icon: "Lightbulb",
     title: "Light Boards & LED Solutions",
     description: "Eye-catching illuminated signage and display boards that make your brand shine.",
     features: ["LED Sign Boards", "Backlit Displays", "Smart Lighting"],
     color: "from-yellow-500 to-orange-500",
   },
   {
-    icon: Printer,
+    icon: "Printer",
     title: "Branding & Printing",
     description: "High-quality printing solutions for all your branding and promotional materials.",
     features: ["Large Format", "Vinyl Graphics", "Brand Collaterals"],
     color: "from-purple-500 to-pink-500",
   },
   {
-    icon: Scissors,
+    icon: "Scissors",
     title: "Laser Cutting Services",
     description: "Precision laser cutting for intricate designs and custom fabrications.",
     features: ["Acrylic Cutting", "Metal Cutting", "Custom Patterns"],
     color: "from-red-500 to-rose-500",
   },
   {
-    icon: Cog,
+    icon: "Cog",
     title: "CNC Cutting & Fabrication",
     description: "Advanced CNC machining for precise manufacturing and custom components.",
     features: ["CNC Routing", "Metal Fabrication", "3D Carving"],
     color: "from-green-500 to-emerald-500",
   },
   {
-    icon: Type,
+    icon: "Type",
     title: "Embossed Letters & Signage",
     description: "Professional dimensional lettering and signage solutions for impactful branding.",
     features: ["3D Letters", "Channel Letters", "Metal Signage"],

@@ -18,6 +18,7 @@ import showroom14 from "../../assets/images/projects/image_14.JPG";
 import showroom15 from "../../assets/images/projects/image_15.JPG";
 import { useHeroCarousel } from "../hooks/useHeroCarousel";
 import { toMediaUrl, type HeroSlide } from "../lib/api";
+import { ImageWithFallback } from "./common/ImageWithFallback";
 
 export function Hero() {
   const scrollToSection = (href: string) => {
@@ -220,7 +221,7 @@ export function Hero() {
                 {/* Carousel */}
                 <div className="relative aspect-[4/3] overflow-hidden">
                   {slides.map((slide, index) => (
-                    <img
+                    <ImageWithFallback
                       key={slide.id ?? index}
                       src={toMediaUrl(slide.imageUrl)}
                       alt={slide.title || `Showcase ${index + 1}`}

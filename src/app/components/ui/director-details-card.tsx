@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Mail, Linkedin, UserRound } from "lucide-react";
 
 interface DirectorDetailsCardProps {
@@ -18,13 +18,16 @@ export default function DirectorDetailsCard({
   linkedin,
   image,
 }: DirectorDetailsCardProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   return (
     <div className="group rounded-2xl border border-slate-200/60 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
       <div className="h-72 w-full bg-gradient-to-br from-slate-100 to-slate-200 overflow-hidden flex items-center justify-center">
-        {image ? (
+        {image && !imageFailed ? (
           <img
             src={image}
             alt={name}
+            onError={() => setImageFailed(true)}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-106"
           />
         ) : (

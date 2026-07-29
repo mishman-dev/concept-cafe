@@ -16,6 +16,7 @@ import {
 import { useEffect, useState } from "react";
 import { projects as fallbackProjects } from "../data/projects";
 import { api, normalizeProject, toMediaUrl, type Project } from "../lib/api";
+import { ImageWithFallback } from "../components/common/ImageWithFallback";
 
 export function ProjectDetailPage() {
   const { id } = useParams();
@@ -83,8 +84,8 @@ export function ProjectDetailPage() {
     <div className="min-h-screen bg-white">
       <div className={`relative h-96 bg-gradient-to-br ${project.gradient}`}>
         {toMediaUrl(project.images?.thumbnail) && (
-          <img
-            src={toMediaUrl(project.images.thumbnail)}
+          <ImageWithFallback
+            src={toMediaUrl(project.images?.thumbnail)}
             alt={project.title}
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -195,7 +196,7 @@ export function ProjectDetailPage() {
 
             <div className="aspect-video bg-white rounded-xl flex items-center justify-center overflow-hidden text-slate-400 text-xl border border-slate-200">
               {(showModel ? modelUrl : firstActualUrl) ? (
-                <img
+                <ImageWithFallback
                   src={showModel ? modelUrl : firstActualUrl}
                   alt={showModel ? `${project.title} 3D model` : `${project.title} actual result`}
                   className="h-full w-full object-cover"
@@ -216,7 +217,7 @@ export function ProjectDetailPage() {
                         className="aspect-video bg-slate-100 rounded flex items-center justify-center text-sm text-slate-400 overflow-hidden"
                       >
                         {toMediaUrl(url) ? (
-                          <img src={toMediaUrl(url)} alt="Project comparison" className="h-full w-full object-cover" />
+                          <ImageWithFallback src={toMediaUrl(url)} alt="Project comparison" className="h-full w-full object-cover" />
                         ) : imageIndex === 0 ? (
                           "[3D Model]"
                         ) : (

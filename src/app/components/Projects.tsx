@@ -1,18 +1,16 @@
 import { motion } from "motion/react";
-import { ArrowRight, Clock, Ruler, CheckCircle, Download, LucideIcon } from "lucide-react";
+import { ArrowRight, Clock, Ruler, CheckCircle, Layers, Lightbulb, Download, LucideIcon } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useProjects } from "../hooks/useProjects";
 import { toMediaUrl } from "../lib/api";
+import { ImageWithFallback } from "./common/ImageWithFallback";
 import showroom1 from "../../assets/images/projects/image_19.JPG";
 import showroom2 from "../../assets/images/image_5.jpg";
 import showroom3 from "../../assets/images/projects/image_20.jpg";
 import showroom4 from "../../assets/images/projects/image_21.jpg";
-import showroom5 from "../../assets/images/image_5.jpg";
+import showroom5 from "../../assets/images/projects/image_18.JPG";
 
-
-
-
-const statIcons: Record<string, LucideIcon> = { Clock, Ruler, CheckCircle };
+const statIcons: Record<string, LucideIcon> = { Clock, Ruler, CheckCircle, Layers, Lightbulb };
 
 export function Projects() {
   const navigate = useNavigate();
@@ -97,7 +95,11 @@ export function Projects() {
                       className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-80`}
                     />
                     <div className="absolute inset-0 flex items-center justify-center text-white/40 text-2xl font-bold">
-                      <img src={toMediaUrl(project.images?.thumbnail) || showcaseImages[index % showcaseImages.length]} alt={project.title} className="h-full w-full object-cover" />
+                      <ImageWithFallback
+                        src={toMediaUrl(project.images?.thumbnail) || showcaseImages[index % showcaseImages.length]}
+                        alt={project.title}
+                        className="h-full w-full object-cover"
+                      />
                     </div>
                     <div className="absolute top-6 left-6 px-4 py-2 bg-white/20 backdrop-blur-md rounded-full border border-white/30">
                       <span className="text-white text-sm font-medium">
@@ -146,7 +148,7 @@ export function Projects() {
 
       {/* optional highlight strip */}
       <div className="mt-6 grid grid-cols-2 gap-4">
-        {project.stats.slice(0, 2).map((stat, i) => {
+        {(project.stats ?? []).slice(0, 2).map((stat, i) => {
           const StatIcon = statIcons[stat.icon] ?? CheckCircle;
           return (
             <div

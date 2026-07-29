@@ -5,7 +5,7 @@ import honorLogo from "../../assets/images/logo/Honor.png";
 import hpLogo from "../../assets/images/logo/HP.png";
 import singerLogo from "../../assets/images/logo/Singer.png";
 import nubiaLogo from "../../assets/images/logo/Nubia.png";
-import slonLogo from "../../assets/images/logo/S-LON.png";
+import slonLogo from "../../assets/images/logo/S-lon.png";
 import cameralkLogo from "../../assets/images/logo/Camara.png";
 import asusLogo from "../../assets/images/logo/Asus.png";
 import lenovoLogo from "../../assets/images/logo/Lenovo.png";
@@ -15,9 +15,10 @@ import dblLogo from "../../assets/images/logo/DBL.png";
 import vivoLogo from "../../assets/images/logo/Vivo.png";
 import abansLogo from "../../assets/images/logo/Abans.png";
 import idlLogo from "../../assets/images/logo/IDL.png";
-import jkoaLogo from "../../assets/images/logo/jkoa.png";
+import jkoaLogo from "../../assets/images/logo/JKOA.png";
 import { useBrandLogos } from "../hooks/useBrandLogos";
 import { toMediaUrl, type BrandLogo } from "../lib/api";
+import { ImageWithFallback } from "./common/ImageWithFallback";
 
 const fallbackBrandLogos: BrandLogo[] = [
   { name: "Samsung", logoUrl: samsungLogo },
@@ -69,7 +70,7 @@ export function BrandLogoMarquee() {
           {marqueeItems.map((brand, index) => {
             const image = toMediaUrl(brand.logoUrl);
             const logo = (
-              <img
+              <ImageWithFallback
                 src={image}
                 alt={brand.name}
                 className="max-h-12 max-w-[150px] object-contain transition hover:grayscale-0 hover:opacity-100"

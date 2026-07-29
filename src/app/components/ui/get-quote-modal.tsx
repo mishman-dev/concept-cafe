@@ -59,8 +59,8 @@ export default function GetQuoteModal({ onClose }: GetQuoteModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
-      <div className="relative w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl animate-[fadeIn_.3s_ease]">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm px-4 animate-in fade-in-0 duration-200">
+      <div className="relative w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl animate-in fade-in-0 zoom-in-95 duration-300">
         <button
           onClick={onClose}
           className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition"
@@ -190,7 +190,7 @@ export default function GetQuoteModal({ onClose }: GetQuoteModalProps) {
 
           {status === "error" && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-              Could not send the quote request. Please check that the backend is running.
+              Something went wrong and we couldn't send your request. Please try again, or call us directly at +94 (77) 006-4141.
             </div>
           )}
 

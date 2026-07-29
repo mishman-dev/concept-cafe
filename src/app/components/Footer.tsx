@@ -1,7 +1,5 @@
 import { motion } from "motion/react";
-import { Facebook, Twitter, Instagram, Linkedin, Youtube,  } from "lucide-react";
-import { CIcon } from '@coreui/icons-react';
-import { cibTiktok, } from '@coreui/icons';
+import { Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 const services = [
   "Showroom Design & Build",
@@ -19,7 +17,7 @@ const legal = ["Privacy Policy", "Terms of Service"];
 const socials = [
   { icon: Facebook, href: "https://www.facebook.com/conceptcafe.lk/" },
   { icon: Instagram, href: "https://www.instagram.com/conceptcafe.official/" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/concept-cafe/ " },
+  { icon: Linkedin, href: "https://www.linkedin.com/company/concept-cafe/" },
   // { icon: Youtube, href: "#" },
 ];
 
@@ -133,7 +131,7 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             {/* Copyright */}
             <p className="text-white/60 text-sm">
-              © 2025 Concept Cafe. All rights reserved.
+              © {new Date().getFullYear()} Concept Cafe. All rights reserved.
             </p>
 
             {/* Legal links */}
@@ -157,6 +155,8 @@ export function Footer() {
                   whileHover={{ scale: 1.2, rotate: 5 }}
                   whileTap={{ scale: 0.9 }}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center border border-white/20 hover:bg-white/20 transition-colors"
                 >
                   <social.icon className="w-5 h-5 text-white/80" />
